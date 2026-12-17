@@ -2,52 +2,60 @@ Eswatini Socioeconomic Data Analysis (2000–2024)
 
 A Python data analysis project exploring socioeconomic trends in Eswatini using historical data from the World Bank.
 
-Project Overview
+1. Project Overview
 
-This project examines how selected socioeconomic indicators in Eswatini have changed between 2000 and 2024.
+This project examines changes in selected socioeconomic indicators in Eswatini between 2000 and 2024.
 
-It uses Python to collect, clean, analyse and visualise data. The aim is to identify historical trends and explore relationships between economic and social indicators.
+Python was used to collect, clean, analyse and visualise the data. The analysis focuses on population, economic performance, unemployment, inflation, electricity access and internet usage.
 
-Objectives
+The purpose is to identify historical trends and explore relationships between these indicators using data analysis techniques.
+
+2. Project Objectives
 
 - Examine population changes in Eswatini.
 - Analyse annual GDP growth.
 - Investigate unemployment trends.
-- Examine electricity access and internet usage.
-- Explore relationships between socioeconomic indicators.
-- Present findings through statistical analysis and visualisations.
+- Examine inflation over the study period.
+- Track electricity access and internet usage.
+- Explore relationships between selected socioeconomic indicators.
+- Present the findings through statistical analysis and visualisations.
 
-Technologies Used
+3. Technologies Used
 
 - Python 3
 - Pandas
+- NumPy
 - Matplotlib
 - Seaborn
 - World Bank Open Data API
 - PyCharm
 
-Dataset
+4. Dataset
 
-The project uses six indicators from the World Bank:
+The project uses six indicators obtained from the World Bank.
 
 Indicator| World Bank Code
-Total population| SP.POP.TOTL
-GDP growth (annual %)| NY.GDP.MKTP.KD.ZG
-Unemployment (% of labour force)| SL.UEM.TOTL.ZS
-Inflation, consumer prices (annual %)| FP.CPI.TOTL.ZG
-Access to electricity (%)| EG.ELC.ACCS.ZS
-Individuals using the internet (%)| IT.NET.USER.ZS
+Total population| "SP.POP.TOTL"
+GDP growth (annual %)| "NY.GDP.MKTP.KD.ZG"
+Unemployment (% of labour force)| "SL.UEM.TOTL.ZS"
+Inflation, consumer prices (annual %)| "FP.CPI.TOTL.ZG"
+Access to electricity (%)| "EG.ELC.ACCS.ZS"
+Individuals using the internet (%)| "IT.NET.USER.ZS"
+
+Dataset details
 
 - Country: Eswatini
 - Country code: SWZ
 - Period: 2000–2024
 - Observations: 25 annual records
+- Number of indicators: 6
 
-Data source: "World Bank Open Data" (https://data.worldbank.org/country/eswatini)
+Data sources:
 
-The data is retrieved through the "World Bank API" (https://api.worldbank.org/).
+- "World Bank – Eswatini" (https://data.worldbank.org/country/eswatini)
+- "World Bank API" (https://api.worldbank.org/)
 
-Project Structure
+5. Project Structure
 
 Eswatini-Data-Analysis/
 │
@@ -72,20 +80,20 @@ Eswatini-Data-Analysis/
 ├── .gitignore
 └── README.md
 
-Analysis Process
+6. Analysis Process
 
 The project follows these main stages:
 
-1. Data collection: Retrieved historical socioeconomic indicators from the World Bank API.
+1. Data collection: Retrieved historical socioeconomic indicators using the World Bank API.
 2. Data inspection: Examined data types, missing values, duplicate records and descriptive statistics.
-3. Data cleaning: Prepared the dataset and retained missing values rather than replacing them with unsupported figures.
-4. Exploratory data analysis: Examined historical trends and relationships between indicators.
-5. Visualisation: Created line graphs, a correlation heatmap and a GDP–unemployment scatter plot.
+3. Data cleaning: Converted values to appropriate numeric formats, organised the records by year and handled missing observations.
+4. Exploratory data analysis: Examined trends and relationships between the selected indicators.
+5. Visualisation: Created line graphs, a correlation heatmap and a GDP growth versus unemployment scatter plot.
 6. Interpretation: Summarised the findings and identified limitations.
 
-Key Findings
+7. Key Findings
 
-Some of the main observations from the analysis include:
+The analysis produced several observations:
 
 - Population increased from approximately 1.04 million in 2000 to 1.24 million in 2024.
 - Average annual GDP growth was approximately 2.96%.
@@ -94,60 +102,77 @@ Some of the main observations from the analysis include:
 - Internet usage reached approximately 63.4% in 2024.
 - The correlation between GDP growth and unemployment was approximately -0.165, indicating a weak negative relationship.
 
-These findings describe the downloaded dataset and should not be interpreted as proof of cause and effect.
+These results describe patterns in the available dataset. They do not establish that one indicator caused changes in another.
 
-Missing Data and Limitations
+More detailed observations are available in "findings.md" (findings.md).
 
-Five inflation observations, covering 2020–2024, were unavailable in the downloaded dataset.
+8. Visualisations
 
-These values were retained as missing rather than replaced with zeros or estimated values.
+The project includes six visualisations:
 
-Other limitations include the use of only six indicators, reliance on historical data and the fact that correlation does not establish causation.
+1. Population trend
+2. GDP growth
+3. Unemployment trend
+4. Electricity access and internet usage
+5. Correlation heatmap
+6. Relationship between GDP growth and unemployment
 
-Some World Bank indicators are modelled estimates and may be revised.
+The generated images are stored in the "visualizations/" directory.
 
-How to Run the Project
+9. Missing Data and Limitations
 
-1. Clone the repository
+Five inflation observations covering 2020–2024 were unavailable in the downloaded dataset. These values were retained as missing rather than replaced with zero or unsupported estimates.
+
+Other limitations include:
+
+- The analysis covers only six socioeconomic indicators.
+- Some World Bank indicators are modelled estimates and may be revised.
+- The unemployment indicator is an estimate rather than a direct count of unemployed individuals.
+- Correlation does not establish causation.
+- Calculations involving missing values may use fewer than 25 observations.
+
+These limitations should be considered when interpreting the findings.
+
+10. How to Run the Project
+
+Step 1: Clone the repository
 
 git clone https://github.com/patric-man79/Eswatini-Data-Analysis.git
 
-2. Open the project
+Step 2: Open the project
 
-Open the downloaded folder in PyCharm or another Python IDE.
+Open the downloaded project folder in PyCharm or another Python IDE.
 
-3. Install dependencies
+Step 3: Install dependencies
 
 pip install -r requirements.txt
 
-4. Download the data
+Step 4: Download the data
 
 Run:
 
 python download_data.py
 
-Make sure the "data" folder exists before running the downloader.
+An internet connection is required to retrieve the data from the World Bank API. Make sure the "data" directory exists before running the downloader.
 
-An internet connection is required to retrieve data from the World Bank API.
-
-5. Run the analysis
+Step 5: Run the analysis
 
 Run:
 
 python notebooks/analysis.py
 
-The analysis produces statistical summaries and saves visualisations in the "visualizations" folder.
+The analysis produces statistical summaries and saves the generated visualisations in the "visualizations" directory.
 
-Author
+11. Author
 
 Computer Science Student
 
 Eswatini Medical Christian University (EMCU)
 
-Project Status
+12. Project Status
 
-Completed initial data collection, cleaning, exploratory analysis and visualisation. Further analysis and improvements may be added.
+The initial data collection, cleaning, exploratory analysis and visualisation stages have been completed. Further analysis and improvements may be added.
 
-Disclaimer
+13. Disclaimer
 
 This project is intended for educational and portfolio purposes. The findings are based on historical World Bank data and should not be treated as professional economic forecasts or policy conclusions.
